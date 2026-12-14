@@ -297,6 +297,20 @@ img{max-width:100%}
 .hero-h1 .h1-small{display:block;font-size:46px;letter-spacing:0.01em;line-height:1.15;margin-top:10px}
 @media (max-width:1000px){.hero-h1{font-size:inherit!important;-webkit-text-size-adjust:100%;text-size-adjust:100%}.hero-h1 .h1-big,.hero-h1 .h1-small{white-space:nowrap}.hero-h1 .h1-big{font-size:min(calc((100vw - 72px) / 6.3),96px)!important;line-height:1.05}.hero-h1 .h1-small{font-size:min(calc((100vw - 72px) / 16),38px)!important;margin-top:8px}}
 </style>
+<style id="testi-slider-css">
+.testi-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
+.testi-track::-webkit-scrollbar{display:none}
+.testi-track:focus-visible{outline:3px solid #C9A35A;outline-offset:4px;border-radius:16px}
+.testi-card{flex:0 0 calc((100% - 48px) / 3);scroll-snap-align:start;box-sizing:border-box}
+.testi-initials{width:56px;height:56px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#14233B;color:#C9A35A;font-family:Georgia,'Times New Roman',serif;font-size:20px;letter-spacing:1px}
+.testi-controls{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
+.testi-btn{width:52px;height:52px;border-radius:50%;border:1px solid #14233B;background:#FFFDF8;color:#14233B;font-size:22px;cursor:pointer;transition:background .2s,color .2s}
+.testi-btn:hover:not(:disabled){background:#14233B;color:#FFFDF8}
+.testi-btn:focus-visible{outline:3px solid #C9A35A;outline-offset:2px}
+.testi-btn:disabled{opacity:.35;cursor:default}
+@media (max-width:1180px){.testi-card{flex-basis:calc((100% - 24px) / 2)}}
+@media (max-width:1000px){.testi-card{flex-basis:88%}.testi-card blockquote{font-size:20px!important}.testi-controls{justify-content:center}}
+</style>
 </head>
 <body>
 <div style="width: 100%; background: #F3EDE2; color: #14233B; display: flex; flex-direction: column;">
@@ -531,19 +545,53 @@ img{max-width:100%}
 <div style="display: flex; flex-direction: column; gap: 8px;">
 <h2 style="margin: 0; font-size: 54px; line-height: 1.15;">What do people say about working with me?</h2>
 </div>
-<div class="testi-grid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;">
-<figure style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<div class="testi-slider">
+<div class="testi-track" id="testi-track" tabindex="0" role="region" aria-label="Testimonials, scroll sideways for more">
+<figure class="testi-card" style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
 <blockquote style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.55; color: #14233B;"><span style="display: block; font-size: 56px; line-height: 0.6; color: #C9A35A; margin-bottom: 8px;">&ldquo;</span>Justyna is one of those rare people who combines strategic thinking, executional excellence, and a genuine passion for helping others grow.</blockquote>
 <figcaption style="font-size: 18px; line-height: 1.45; color: #5A6573; border-top: 1px solid #E8DFD0; padding-top: 16px; display: flex; align-items: center; gap: 14px;"><img src="testimonial-kayleigh-dibble.jpg" width="56" height="56" alt="Kayleigh Dibble" loading="lazy" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none;"><span><strong style="color: #14233B;">Kayleigh Dibble</strong><br>Performance marketing leader</span></figcaption>
 </figure>
-<figure style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<figure class="testi-card" style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
 <blockquote style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.55; color: #14233B;"><span style="display: block; font-size: 56px; line-height: 0.6; color: #C9A35A; margin-bottom: 8px;">&ldquo;</span>Justyna has a real talent for helping people find their voice and feel confident contributing.</blockquote>
 <figcaption style="font-size: 18px; line-height: 1.45; color: #5A6573; border-top: 1px solid #E8DFD0; padding-top: 16px; display: flex; align-items: center; gap: 14px;"><img src="testimonial-marija-varzinska.jpg" width="56" height="56" alt="Marija Varzinska" loading="lazy" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none;"><span><strong style="color: #14233B;">Marija Varzinska</strong><br>Employee advocacy specialist</span></figcaption>
 </figure>
-<figure style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<figure class="testi-card" style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
 <blockquote style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.55; color: #14233B;"><span style="display: block; font-size: 56px; line-height: 0.6; color: #C9A35A; margin-bottom: 8px;">&ldquo;</span>Justyna was incredible and her session at World Employer Branding Day 2025 was very well received.</blockquote>
 <figcaption style="font-size: 18px; line-height: 1.45; color: #5A6573; border-top: 1px solid #E8DFD0; padding-top: 16px; display: flex; align-items: center; gap: 14px;"><img src="testimonial-brett-minchington.jpg" width="56" height="56" alt="Brett Minchington" loading="lazy" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none;"><span><strong style="color: #14233B;">Brett Minchington</strong><br>Founder, World Employer Branding Day</span></figcaption>
 </figure>
+<figure class="testi-card" style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<blockquote style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.55; color: #14233B;"><span style="display: block; font-size: 56px; line-height: 0.6; color: #C9A35A; margin-bottom: 8px;">&ldquo;</span>Your masterclass on finding your voice and being found on LinkedIn was brilliant! What blew my mind was learning to use AI agents for analysing search trends and collating news in my industry.</blockquote>
+<figcaption style="font-size: 18px; line-height: 1.45; color: #5A6573; border-top: 1px solid #E8DFD0; padding-top: 16px; display: flex; align-items: center; gap: 14px;"><span class="testi-initials" data-photo="testimonial-katy-howe.jpg" aria-hidden="true">KH</span><span><strong style="color: #14233B;">Katy Howe</strong><br>Brand photographer</span></figcaption>
+</figure>
+<figure class="testi-card" style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<blockquote style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.55; color: #14233B;"><span style="display: block; font-size: 56px; line-height: 0.6; color: #C9A35A; margin-bottom: 8px;">&ldquo;</span>When you go to one that really does teach you something or gives you food for thought, which yours did, it makes the time out worthwhile.</blockquote>
+<figcaption style="font-size: 18px; line-height: 1.45; color: #5A6573; border-top: 1px solid #E8DFD0; padding-top: 16px; display: flex; align-items: center; gap: 14px;"><span class="testi-initials" data-photo="testimonial-craig-pickles.jpg" aria-hidden="true">CP</span><span><strong style="color: #14233B;">Craig Pickles</strong><br>SEO specialist</span></figcaption>
+</figure>
+<figure class="testi-card" style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<blockquote style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.55; color: #14233B;"><span style="display: block; font-size: 56px; line-height: 0.6; color: #C9A35A; margin-bottom: 8px;">&ldquo;</span>Even though I know quite a lot about LinkedIn and AI search, I still got some clarity from this session about how I can use LinkedIn for my business.</blockquote>
+<figcaption style="font-size: 18px; line-height: 1.45; color: #5A6573; border-top: 1px solid #E8DFD0; padding-top: 16px; display: flex; align-items: center; gap: 14px;"><span class="testi-initials" data-photo="testimonial-jitka-lopez.jpg" aria-hidden="true">JL</span><span><strong style="color: #14233B;">Jitka Lopez</strong><br>Fractional marketing director</span></figcaption>
+</figure>
+<figure class="testi-card" style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<blockquote style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.55; color: #14233B;"><span style="display: block; font-size: 56px; line-height: 0.6; color: #C9A35A; margin-bottom: 8px;">&ldquo;</span>I walked away with tangible tools. I&rsquo;ve applied some of what we learned and it&rsquo;s already created a positive shift in how I work.</blockquote>
+<figcaption style="font-size: 18px; line-height: 1.45; color: #5A6573; border-top: 1px solid #E8DFD0; padding-top: 16px; display: flex; align-items: center; gap: 14px;"><span class="testi-initials" data-photo="testimonial-joanne-ronner-mcginn.jpg" aria-hidden="true">JR</span><span><strong style="color: #14233B;">Joanne Ronner-McGinn</strong><br>Breathing instructor and coach</span></figcaption>
+</figure>
+<figure class="testi-card" style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<blockquote style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.55; color: #14233B;"><span style="display: block; font-size: 56px; line-height: 0.6; color: #C9A35A; margin-bottom: 8px;">&ldquo;</span>I was really impressed with the approach that Justyna took, which was about how to implement AI in an effective way to move your business forwards.</blockquote>
+<figcaption style="font-size: 18px; line-height: 1.45; color: #5A6573; border-top: 1px solid #E8DFD0; padding-top: 16px; display: flex; align-items: center; gap: 14px;"><span class="testi-initials" data-photo="testimonial-kathryn-dunn.jpg" aria-hidden="true">KD</span><span><strong style="color: #14233B;">Kathryn Dunn</strong><br>Business founder</span></figcaption>
+</figure>
+<figure class="testi-card" style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<blockquote style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.55; color: #14233B;"><span style="display: block; font-size: 56px; line-height: 0.6; color: #C9A35A; margin-bottom: 8px;">&ldquo;</span>I&rsquo;ve been using LinkedIn for a while but definitely not to its full potential. What you showed the group with Google Trends was so useful!</blockquote>
+<figcaption style="font-size: 18px; line-height: 1.45; color: #5A6573; border-top: 1px solid #E8DFD0; padding-top: 16px; display: flex; align-items: center; gap: 14px;"><span class="testi-initials" data-photo="testimonial-louisa-fremantle.jpg" aria-hidden="true">LF</span><span><strong style="color: #14233B;">Louisa Fremantle</strong><br>Brand strategy and content creator</span></figcaption>
+</figure>
+<figure class="testi-card" style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
+<blockquote style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.55; color: #14233B;"><span style="display: block; font-size: 56px; line-height: 0.6; color: #C9A35A; margin-bottom: 8px;">&ldquo;</span>Thank you for sharing so many really useful tips. Most of all I felt reassured that I am not alone in finding it hard to turn up and post on LinkedIn.</blockquote>
+<figcaption style="font-size: 18px; line-height: 1.45; color: #5A6573; border-top: 1px solid #E8DFD0; padding-top: 16px; display: flex; align-items: center; gap: 14px;"><span class="testi-initials" data-photo="testimonial-zhara-armstrong.jpg" aria-hidden="true">ZA</span><span><strong style="color: #14233B;">Zhara Armstrong</strong><br>Fractional business development</span></figcaption>
+</figure>
+</div>
+<div class="testi-controls">
+<button type="button" class="testi-btn" id="testi-prev" aria-label="Previous testimonials">&larr;</button>
+<button type="button" class="testi-btn" id="testi-next" aria-label="Next testimonials">&rarr;</button>
+</div>
 </div>
 </section>
 
@@ -693,6 +741,16 @@ document.addEventListener('click', function (e) {
   else if (h.indexOf('mailto:') === 0) { gtag('event', 'email_click', {link_text: label}); }
   else if (h.indexOf('the-modern-expert-path') > -1) { gtag('event', 'method_page_click', {link_text: label}); }
 });
+</script>
+<script>
+(function(){var t=document.getElementById('testi-track');if(!t)return;
+var p=document.getElementById('testi-prev'),n=document.getElementById('testi-next');
+function step(){var c=t.querySelector('.testi-card');return c?c.getBoundingClientRect().width+24:t.clientWidth;}
+function upd(){p.disabled=t.scrollLeft<=4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;}
+p.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'});});
+n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'});});
+t.addEventListener('scroll',function(){window.requestAnimationFrame(upd);},{passive:true});
+window.addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
