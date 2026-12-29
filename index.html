@@ -296,19 +296,12 @@ img{max-width:100%}
 .hero-h1 .h1-small{display:block;font-size:min(2vw,29px);letter-spacing:0.01em;line-height:1.15;margin-top:14px;text-wrap:balance}
 @media (max-width:1000px){.hero-h1{font-size:inherit!important;-webkit-text-size-adjust:100%;text-size-adjust:100%}.hero-h1 .h1-big{font-size:min(calc((100vw - 72px) / 6.5),72px)!important;line-height:1.05}.hero-h1 .h1-small{font-size:min(calc((100vw - 72px) / 15),34px)!important;margin-top:10px}}
 </style>
-<style id="testi-slider-css">
-.testi-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
-.testi-track::-webkit-scrollbar{display:none}
-.testi-track:focus-visible{outline:3px solid #C9A35A;outline-offset:4px;border-radius:16px}
-.testi-card{flex:0 0 calc((100% - 48px) / 3);scroll-snap-align:start;box-sizing:border-box}
-.testi-initials{width:56px;height:56px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#14233B;color:#C9A35A;font-family:Georgia,'Times New Roman',serif;font-size:20px;letter-spacing:1px}
-.testi-controls{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
-.testi-btn{width:52px;height:52px;border-radius:50%;border:1px solid #14233B;background:#FFFDF8;color:#14233B;font-size:22px;cursor:pointer;transition:background .2s,color .2s}
-.testi-btn:hover:not(:disabled){background:#14233B;color:#FFFDF8}
-.testi-btn:focus-visible{outline:3px solid #C9A35A;outline-offset:2px}
-.testi-btn:disabled{opacity:.35;cursor:default}
-@media (max-width:1180px){.testi-card{flex-basis:calc((100% - 24px) / 2)}}
-@media (max-width:1000px){.testi-card{flex-basis:88%}.testi-card blockquote{font-size:20px!important}.testi-controls{justify-content:center}}
+<style id="testi-css">
+.testi-track{columns:3;column-gap:24px}
+.testi-card{break-inside:avoid;margin:0 0 24px!important;box-sizing:border-box}
+@media (max-width:1180px){.testi-track{columns:2}}
+@media (max-width:1000px){.testi-card blockquote{font-size:20px!important}}
+@media (max-width:700px){.testi-track{columns:1}}
 </style>
 <style id="georgia-regular">h1,h2,h3,h4,h1 *,h2 *,h3 *,h4 *,.logo,[style*='Georgia']{font-weight:400!important}</style>
 </head>
@@ -544,7 +537,7 @@ img{max-width:100%}
 <h2 style="margin: 0; font-size: 54px; line-height: 1.15;">What do people say about working with me?</h2>
 </div>
 <div class="testi-slider">
-<div class="testi-track" id="testi-track" tabindex="0" role="region" aria-label="Testimonials, scroll sideways for more">
+<div class="testi-track">
 <figure class="testi-card" style="margin: 0; background: #FFFDF8; border: 1px solid #DCD2C2; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
 <blockquote style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.55; color: #14233B;"><span style="display: block; font-size: 56px; line-height: 0.6; color: #C9A35A; margin-bottom: 8px;">&ldquo;</span>Justyna has a real talent for helping people find their voice and feel confident contributing.</blockquote>
 <figcaption style="font-size: 18px; line-height: 1.45; color: #5A6573; border-top: 1px solid #E8DFD0; padding-top: 16px; display: flex; align-items: center; gap: 14px;"><img src="testimonial-marija-varzinska.jpg" width="56" height="56" alt="Marija Varzinska" loading="lazy" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none;"><span><strong style="color: #14233B;">Marija Varzinska</strong><br>Employee advocacy specialist</span></figcaption>
@@ -589,10 +582,6 @@ img{max-width:100%}
 <blockquote style="margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; line-height: 1.55; color: #14233B;"><span style="display: block; font-size: 56px; line-height: 0.6; color: #C9A35A; margin-bottom: 8px;">&ldquo;</span>Justyna has been a real find! She takes time to deliver her support with great patience and clarity. I genuinely would not hesitate to recommend her to anyone seeking greater support, insight and clarity with how to promote their business.</blockquote>
 <figcaption style="font-size: 18px; line-height: 1.45; color: #5A6573; border-top: 1px solid #E8DFD0; padding-top: 16px; display: flex; align-items: center; gap: 14px;"><img src="testimonial-pearly-clark-brown.jpg" width="56" height="56" alt="Pearly Clark Brown" loading="lazy" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none;"><span><strong style="color: #14233B;">Pearly Clark Brown</strong><br>Business Founder</span></figcaption>
 </figure>
-</div>
-<div class="testi-controls">
-<button type="button" class="testi-btn" id="testi-prev" aria-label="Previous testimonials">&larr;</button>
-<button type="button" class="testi-btn" id="testi-next" aria-label="Next testimonials">&rarr;</button>
 </div>
 </div>
 </section>
@@ -743,16 +732,6 @@ document.addEventListener('click', function (e) {
   else if (h.indexOf('mailto:') === 0) { gtag('event', 'email_click', {link_text: label}); }
   else if (h.indexOf('the-modern-expert-path') > -1) { gtag('event', 'method_page_click', {link_text: label}); }
 });
-</script>
-<script>
-(function(){var t=document.getElementById('testi-track');if(!t)return;
-var p=document.getElementById('testi-prev'),n=document.getElementById('testi-next');
-function step(){var c=t.querySelector('.testi-card');return c?c.getBoundingClientRect().width+24:t.clientWidth;}
-function upd(){p.disabled=t.scrollLeft<=4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;}
-p.addEventListener('click',function(){t.scrollBy({left:-step(),behavior:'smooth'});});
-n.addEventListener('click',function(){t.scrollBy({left:step(),behavior:'smooth'});});
-t.addEventListener('scroll',function(){window.requestAnimationFrame(upd);},{passive:true});
-window.addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
